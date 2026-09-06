@@ -13,7 +13,7 @@ const MOCK_MODE = false;
 let _mockPaquetes = [];   // acá viven los paquetes mientras estás en modo mock
 let _mockIdCounter = 1;
 
-/* ---- Auth: DESACTIVADO temporalmente para desarrollo ----
+/* ---- Auth del panel ------------------------------------- */
 auth.onAuthStateChanged((user) => {
   if (!user) {
     window.location.href = "agencia.html";
@@ -23,10 +23,11 @@ auth.onAuthStateChanged((user) => {
     initPanel();
   }
 });
-*/
 
-// MODO DESARROLLO: entrar directo sin login
-initPanel();
+document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+  await auth.signOut();
+  window.location.href = "agencia.html";
+});
 
 /* ---- Iniciar el panel ----------------------------------- */
 function initPanel() {
@@ -81,7 +82,7 @@ function renderizarTabla(lista) {
   body.innerHTML = lista.map(pkg => `
     <tr>
       <td class="adm-table__name">
-        ${pkg.imagenUrl ? `<img src="${pkg.imagenUrl}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;margin-right:8px;vertical-align:middle;">` : ""}
+        ${obtenerUrlImagen(pkg.imagenUrl) ? `<img src="${escHtml(obtenerUrlImagen(pkg.imagenUrl))}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;margin-right:8px;vertical-align:middle;">` : ""}
         ${escHtml(pkg.nombre)}
       </td>
       <td><span class="adm-cat-badge adm-cat-badge--${pkg.categoria}">${pkg.categoria}</span></td>
@@ -90,7 +91,7 @@ function renderizarTabla(lista) {
       <td>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <span class="adm-status adm-status--${pkg.estado}">${pkg.estado === "activo" ? "Activo" : "Inactivo"}</span>
-          ${pkg.imagenUrl ? `<span class="adm-file-badge">📷</span>` : ""}
+          ${obtenerUrlImagen(pkg.imagenUrl) ? `<span class="adm-file-badge">📷</span>` : ""}
         </div>
       </td>
       <td>
@@ -119,13 +120,39 @@ function renderizarTabla(lista) {
 async function subirArchivo(archivo, ruta) {
   if (!archivo) return null;
   if (MOCK_MODE) {
-    // En modo mock no tocamos Storage: usamos una URL local temporal
-    // solo para poder previsualizar el archivo durante la prueba.
     return URL.createObjectURL(archivo);
   }
-  const ref = storage.ref(ruta);
-  await ref.put(archivo);
-  return await ref.getDownloadURL();
+  const { error } = await supabaseClient.storage
+    .from(SUPABASE_BUCKET)
+    .upload(ruta, archivo, { contentType: "image/webp", upsert: true });
+  if (error) throw error;
+
+  const { data } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(ruta);
+  return data.publicUrl;
+}
+
+function convertirAWebP(archivo, calidad = 0.86) {
+  return new Promise((resolve, reject) => {
+    const imagen = new Image();
+    const url = URL.createObjectURL(archivo);
+
+    imagen.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = imagen.naturalWidth;
+      canvas.height = imagen.naturalHeight;
+      canvas.getContext("2d").drawImage(imagen, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("No se pudo convertir la imagen a WebP."));
+      }, "image/webp", calidad);
+    };
+    imagen.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("El archivo seleccionado no es una imagen válida."));
+    };
+    imagen.src = url;
+  });
 }
 
 /* ---- Guardar paquete (crear o actualizar) --------------- */
@@ -148,9 +175,7 @@ async function guardarPaquete(e) {
   submitLabel.textContent = "Guardando...";
 
   try {
-    // Obtener archivo e/o URL de imagen
-    const archivoImagen   = document.getElementById("pkgImagen").files[0];
-    const urlImagenManual = document.getElementById("pkgImagenUrl").value.trim();
+    const archivoImagen = document.getElementById("pkgImagen").files[0];
 
     // ID temporal para la ruta en Storage
     const idStorage = firestoreId || `temp_${Date.now()}`;
@@ -159,10 +184,8 @@ async function guardarPaquete(e) {
     let imagenUrl = null;
     if (archivoImagen) {
       submitLabel.textContent = "Subiendo imagen...";
-      imagenUrl = await subirArchivo(archivoImagen, `paquetes/${idStorage}/imagen`);
-    } else if (urlImagenManual) {
-      // Si no hay archivo pero se pegó una URL, se usa directamente
-      imagenUrl = urlImagenManual;
+      const imagenWebP = await convertirAWebP(archivoImagen);
+      imagenUrl = await subirArchivo(imagenWebP, `paquetes/${idStorage}/imagen.webp`);
     }
 
     // Armar objeto con los datos (solo incluir imagenUrl si hay una nueva)
@@ -174,6 +197,7 @@ async function guardarPaquete(e) {
       personas:    document.getElementById("pkgPersonas").value.trim(),
       descripcion: document.getElementById("pkgDesc").value.trim(),
       incluye:     document.getElementById("pkgIncluye").value.trim(),
+      fechasSalida: obtenerFechasSalida(),
       estado:      document.getElementById("pkgEstado").value,
       updatedAt:   MOCK_MODE ? new Date() : firebase.firestore.FieldValue.serverTimestamp(),
     };
@@ -214,7 +238,13 @@ async function guardarPaquete(e) {
 
   } catch (err) {
     console.error("Error al guardar:", err);
-    mostrarToast("Error al guardar. Intentá de nuevo.", "error");
+    const codigo = err?.code || "";
+    const mensaje = codigo === "permission-denied"
+      ? "Firestore rechazó el guardado. Revisá el acceso del administrador."
+      : codigo.startsWith("storage/") || err?.statusCode === "403"
+        ? "Supabase rechazó la subida. Revisá la política INSERT del bucket."
+        : `Error al guardar: ${err?.message || "intentá de nuevo"}`;
+    mostrarToast(mensaje, "error");
     submitLabel.textContent = textoOriginal;
   }
 }
@@ -241,7 +271,7 @@ window.editarPaquete = async function(firestoreId) {
     document.getElementById("pkgDesc").value        = pkg.descripcion  || "";
     document.getElementById("pkgIncluye").value     = pkg.incluye      || "";
     document.getElementById("pkgEstado").value      = pkg.estado       || "activo";
-    document.getElementById("pkgImagenUrl").value   = pkg.imagenUrl    || "";
+    renderizarFechasSalida(pkg.fechasSalida || (pkg.fechaSalida ? [pkg.fechaSalida] : []));
 
     // Mostrar preview de la imagen existente
     mostrarPreviewUrl("previewImagen", pkg.imagenUrl, "imagen");
@@ -275,28 +305,7 @@ window.eliminarPaquete = async function(firestoreId, nombre) {
 /* ---- Preview de archivos seleccionados ------------------ */
 function initPreviews() {
   configurarPreview("pkgImagen", "previewImagen", "imagen");
-  configurarPreviewUrlManual();
-}
-
-/* ---- Preview en vivo de la URL de imagen pegada manualmente ---- */
-function configurarPreviewUrlManual() {
-  const input = document.getElementById("pkgImagenUrl");
-  if (!input) return;
-
-  input.addEventListener("input", () => {
-    const url = input.value.trim();
-    const preview = document.getElementById("previewImagen");
-    if (!preview) return;
-
-    // Si hay un archivo seleccionado, ese preview manda; no lo pisamos.
-    if (document.getElementById("pkgImagen").files[0]) return;
-
-    if (url) {
-      preview.innerHTML = `<img src="${url}" alt="preview" style="max-height:80px;border-radius:6px;margin-top:6px;" onerror="this.style.display='none'">`;
-    } else {
-      preview.innerHTML = "";
-    }
-  });
+  document.getElementById("addFechaSalida")?.addEventListener("click", agregarFechaSalida);
 }
 
 function configurarPreview(inputId, previewId, tipo) {
@@ -315,16 +324,53 @@ function configurarPreview(inputId, previewId, tipo) {
     if (!preview) return;
 
     const url = URL.createObjectURL(archivo);
-    preview.innerHTML = `<img src="${url}" alt="preview" style="max-height:80px;border-radius:6px;margin-top:6px;">`;
+    preview.innerHTML = `<img src="${url}" alt="Vista previa de la imagen" class="adm-file-preview__img">`;
   });
+}
+
+function agregarFechaSalida() {
+  const input = document.getElementById("pkgFechaSalida");
+  if (!input.value) return;
+  const fechas = obtenerFechasSalida();
+  if (!fechas.includes(input.value)) fechas.push(input.value);
+  renderizarFechasSalida(fechas.sort());
+  input.value = "";
+}
+
+function obtenerFechasSalida() {
+  return [...document.querySelectorAll("#pkgFechasList [data-fecha]")]
+    .map((elemento) => elemento.dataset.fecha);
+}
+
+function renderizarFechasSalida(fechas) {
+  const lista = document.getElementById("pkgFechasList");
+  if (!lista) return;
+  lista.innerHTML = fechas.map((fecha) => `
+    <span class="adm-date-chip" data-fecha="${escHtml(fecha)}">
+      ${formatearFecha(fecha)}
+      <button type="button" aria-label="Quitar fecha ${formatearFecha(fecha)}">&times;</button>
+    </span>
+  `).join("");
+  lista.querySelectorAll("button").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      boton.closest("[data-fecha]")?.remove();
+    });
+  });
+}
+
+function formatearFecha(fecha) {
+  const partes = String(fecha).split("-");
+  return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : fecha;
 }
 
 function mostrarPreviewUrl(previewId, url, tipo) {
   const preview = document.getElementById(previewId);
   if (!preview || !url) return;
 
-  preview.innerHTML = `<img src="${url}" alt="preview" style="max-height:80px;border-radius:6px;margin-top:6px;">
-    <a href="${url}" target="_blank" style="font-size:12px;display:block;margin-top:4px;color:var(--gray-500)">Ver archivo actual</a>`;
+  const urlSegura = obtenerUrlImagen(url);
+  if (!urlSegura) return;
+  preview.innerHTML = `<img src="${escHtml(urlSegura)}" alt="Vista previa de la imagen" class="adm-file-preview__img">
+    <a href="${escHtml(urlSegura)}" target="_blank" rel="noopener" style="font-size:12px;display:block;margin-top:4px;color:var(--gray-500)">Ver archivo actual</a>`;
 }
 
 /* ---- Modal ---------------------------------------------- */
@@ -365,10 +411,13 @@ function limpiarPreviews() {
   const el = document.getElementById("previewImagen");
   if (el) el.innerHTML = "";
 
+  const fechas = document.getElementById("pkgFechasList");
+  if (fechas) fechas.innerHTML = "";
+
   const wrap = document.getElementById("wrapImagen");
   if (wrap) {
     const label = wrap.querySelector(".adm-file-label");
-    if (label) label.textContent = "Seleccionar imagen (JPG, PNG)";
+    if (label) label.textContent = label.parentElement.querySelector("input")?.dataset.label || "Seleccionar imagen";
   }
 }
 
@@ -398,4 +447,8 @@ function escHtml(str = "") {
   return String(str)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;")
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function obtenerUrlImagen(url = "") {
+  return /^https?:\/\//i.test(String(url)) ? String(url) : "";
 }

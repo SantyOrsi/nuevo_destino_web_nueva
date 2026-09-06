@@ -131,8 +131,9 @@ document.addEventListener("DOMContentLoaded", () => {
     paquetes.forEach(function(pkg, i) {
 
       // Imagen: si tiene foto subida la mostramos, sino gradiente de color
-      var imgStyle = pkg.imagenUrl
-        ? "background-image:url('" + pkg.imagenUrl + "');background-size:cover;background-position:center;"
+      var urlImagen = obtenerUrlImagen(pkg.imagenUrl);
+      var imgStyle = urlImagen
+        ? "background-image:url('" + urlImagen.replace(/[\\'\"()]/g, "") + "');background-size:cover;background-position:center;"
         : "background:" + GRADIENTS[i % GRADIENTS.length] + ";";
 
       // Botones de descarga (solo si existen las URLs)
@@ -156,12 +157,20 @@ document.addEventListener("DOMContentLoaded", () => {
       if (pkg.duracion) meta += "<span>🗓 " + escHtml(pkg.duracion) + "</span>";
       if (pkg.incluye)  meta += "<span>" + escHtml(pkg.incluye.split("·")[0].trim()) + "</span>";
 
+      var fechas = Array.isArray(pkg.fechasSalida)
+        ? pkg.fechasSalida
+        : (pkg.fechaSalida ? [pkg.fechaSalida] : []);
+      if (fechas.length) {
+        meta += '<span class="ag-card__departures">📅 Salidas: ' +
+          fechas.map(formatearFecha).join(" · ") + '</span>';
+      }
+
       var badgePersonas = pkg.personas
         ? '<span class="ag-card__persons">👥 ' + escHtml(pkg.personas) + '</span>'
         : "";
 
       html +=
-        '<article class="ag-card" data-category="' + pkg.categoria + '">' +
+        '<article class="ag-card" data-category="' + escHtml(pkg.categoria) + '" data-package-index="' + i + '" tabindex="0" role="button" aria-label="Ver detalles de ' + escHtml(pkg.nombre) + '">' +
           '<div class="ag-card__img" style="' + imgStyle + '">' +
             '<span class="ag-card__tag">' + capFirst(pkg.categoria) + '</span>' +
             badgePersonas +
@@ -181,11 +190,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
     grid.innerHTML = html;
 
+    grid.querySelectorAll(".ag-card").forEach(function(card) {
+      const abrir = function() { abrirDetalle(paquetes[Number(card.dataset.packageIndex)]); };
+      card.addEventListener("click", function(event) {
+        if (event.target.closest("a")) return;
+        abrir();
+      });
+      card.addEventListener("keydown", function(event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          abrir();
+        }
+      });
+    });
+
     // Animacion de entrada y filtro activo
     applyEntranceAnim();
     var activeTab = document.querySelector(".ag-tab.is-active");
     if (activeTab) filterCards(activeTab.dataset.tab);
   }
+
+  function abrirDetalle(pkg) {
+    const modal = document.getElementById("packageDetailModal");
+    if (!modal || !pkg) return;
+
+    const image = document.getElementById("packageDetailImage");
+    const urlImagen = obtenerUrlImagen(pkg.imagenUrl);
+    image.style.backgroundImage = urlImagen ? "url('" + urlImagen.replace(/[\\'\"()]/g, "") + "')" : "";
+    image.classList.toggle("has-image", Boolean(urlImagen));
+    document.getElementById("packageDetailCategory").textContent = capFirst(pkg.categoria || "");
+    document.getElementById("packageDetailTitle").textContent = pkg.nombre || "Paquete";
+    document.getElementById("packageDetailDescription").textContent = pkg.descripcion || "Consultanos para conocer todos los detalles de este viaje.";
+    document.getElementById("packageDetailPrice").textContent = pkg.precio || "Consultar";
+
+    const facts = [];
+    if (pkg.duracion) facts.push("🗓 " + pkg.duracion);
+    if (pkg.personas) facts.push("👥 " + pkg.personas);
+    document.getElementById("packageDetailFacts").innerHTML = facts.map(escHtml).map(function(fact) {
+      return "<span>" + fact + "</span>";
+    }).join("");
+
+    const fechas = Array.isArray(pkg.fechasSalida) ? pkg.fechasSalida : (pkg.fechaSalida ? [pkg.fechaSalida] : []);
+    const departures = document.getElementById("packageDetailDepartures");
+    departures.innerHTML = fechas.length
+      ? fechas.map(function(fecha) { return "<span>📅 " + formatearFecha(fecha) + "</span>"; }).join("")
+      : "<span class=\"ag-package-modal__empty\">Consultanos por próximas salidas.</span>";
+    document.getElementById("packageDetailDeparturesSection").hidden = false;
+
+    const includesSection = document.getElementById("packageDetailIncludesSection");
+    includesSection.hidden = !pkg.incluye;
+    document.getElementById("packageDetailIncludes").textContent = pkg.incluye || "";
+
+    const mensaje = "Hola, quiero consultar sobre el paquete: " + (pkg.nombre || "");
+    document.getElementById("packageDetailCta").href = "https://wa.me/5493413079587?text=" + encodeURIComponent(mensaje);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function cerrarDetalle() {
+    const modal = document.getElementById("packageDetailModal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-detail-close]").forEach(function(element) {
+    element.addEventListener("click", cerrarDetalle);
+  });
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") cerrarDetalle();
+  });
 
 
   /* ---- Stats contador ------------------------------------ */
@@ -270,6 +344,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function capFirst(str = "") {
     return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+  function formatearFecha(fecha) {
+    const partes = String(fecha).split("-");
+    return partes.length === 3 ? partes[2] + "/" + partes[1] + "/" + partes[0] : escHtml(fecha);
+  }
+  function obtenerUrlImagen(url) {
+    return /^https?:\/\//i.test(String(url || "")) ? String(url) : "";
   }
 
 });

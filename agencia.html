@@ -315,6 +315,35 @@
   <span class="whatsapp-float__tooltip">¡Contactate con nosotros!</span>
 </a>
 
+<!-- ======================= DETALLE DEL PAQUETE ======================= -->
+<div class="ag-package-modal" id="packageDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="packageDetailTitle">
+  <div class="ag-package-modal__backdrop" data-detail-close></div>
+  <div class="ag-package-modal__box">
+    <button type="button" class="ag-package-modal__close" data-detail-close aria-label="Cerrar detalle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="ag-package-modal__image" id="packageDetailImage"></div>
+    <div class="ag-package-modal__content">
+      <span class="ag-card__tag" id="packageDetailCategory"></span>
+      <h2 id="packageDetailTitle"></h2>
+      <p class="ag-package-modal__description" id="packageDetailDescription"></p>
+      <div class="ag-package-modal__facts" id="packageDetailFacts"></div>
+      <div class="ag-package-modal__section" id="packageDetailDeparturesSection">
+        <h3>Fechas de salida</h3>
+        <div class="ag-package-modal__dates" id="packageDetailDepartures"></div>
+      </div>
+      <div class="ag-package-modal__section" id="packageDetailIncludesSection">
+        <h3>Incluye</h3>
+        <p id="packageDetailIncludes"></p>
+      </div>
+      <div class="ag-package-modal__footer">
+        <span class="ag-card__price">Desde <strong id="packageDetailPrice"></strong></span>
+        <a class="ag-card__cta" id="packageDetailCta" target="_blank" rel="noopener">Consultar este viaje</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ======================= MODAL LOGIN ADMIN ======================= -->
 <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Acceso administrador" hidden>
   <div class="admin-modal__backdrop" id="adminBackdrop"></div>
