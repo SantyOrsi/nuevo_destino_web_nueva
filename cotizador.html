@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotizar mi viaje — Nuevo Destino Viajes</title>
+<link rel="icon" type="image/png" href="assets/img/logo-nuevo-destino.png">
+<link rel="apple-touch-icon" href="assets/img/logo-nuevo-destino.png">
+<meta name="description" content="Cotizá tu traslado o viaje con Nuevo Destino en simples pasos y recibí tu presupuesto por WhatsApp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages/cotizador.css">
+</head>
+<body>
+
+<!-- ======================= TOP BAR ======================= -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__item topbar__schedule">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+      <span>Lunes a viernes de 09 a 19 hs | Sábado de 09 a 12 hs · Línea de contacto (0341) 334-1317 / 507-9587</span>
+    </div>
+    <div class="topbar__right">
+      <div class="topbar__item topbar__address">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <span>Blvd. 27 de Febrero 2265, S2001 Rosario, Santa Fe</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= NAVBAR ======================= -->
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <img src="assets/img/logo-nuevo-destino.png" alt="Nuevo Destino Viajes">
+    </a>
+
+    <button class="navbar__toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="navbar__menu">
+      <li class="has-dropdown">
+        <a href="index.html#empresa" class="navbar__link">
+          <span>La empresa</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"></path></svg>
+        </a>
+        <ul class="dropdown">
+          <li><a href="index.html#empresa">Quiénes somos</a></li>
+          <li><a href="index.html#">Nuestra flota</a></li>
+        </ul>
+      </li>
+      <li><a href="traslado.html" class="navbar__link">Traslado</a></li>
+      <li><a href="agencia.html" class="navbar__link">Agencia</a></li>
+      <li><a href="cotizador.html" class="navbar__link is-active">Cotizador</a></li>
+      <li><a href="index.html#contacto" class="navbar__link">Contacto</a></li>
+    </ul>
+
+    <div class="navbar__actions">
+      <div class="lang-switch navbar__lang" aria-label="Selector de idioma">
+        <button type="button" data-lang-btn="es" class="is-active">ES</button>
+        <span>/</span>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= COTIZADOR ======================= -->
+<section class="cotizador">
+  <div class="container cotizador__container">
+
+    <div class="cotizador__intro">
+      <span class="eyebrow">Cotizador</span>
+      <h1 class="cotizador__title">Contanos tu viaje y te <span class="accent">respondemos por WhatsApp</span></h1>
+      <p class="cotizador__subtitle">4 pasos rápidos. Sin registrarte, sin vueltas.</p>
+    </div>
+
+    <div class="cotizador__card">
+
+      <!-- Progreso -->
+      <ol class="cotizador__steps" id="cotizadorSteps">
+        <li class="cotizador__step" data-step="1"><span class="cotizador__step-num">1</span><span class="cotizador__step-label">Servicio</span></li>
+        <li class="cotizador__step" data-step="2"><span class="cotizador__step-num">2</span><span class="cotizador__step-label">Viaje</span></li>
+        <li class="cotizador__step" data-step="3"><span class="cotizador__step-num">3</span><span class="cotizador__step-label">Datos</span></li>
+        <li class="cotizador__step" data-step="4"><span class="cotizador__step-num">4</span><span class="cotizador__step-label">Confirmar</span></li>
+      </ol>
+
+      <!-- PASO 1: Tipo de servicio -->
+      <div class="cotizador__panel" data-panel="1">
+        <h2 class="cotizador__panel-title">¿Qué tipo de servicio necesitás? <span class="req">*</span></h2>
+        <div class="cotizador__grid" id="servicioGrid" role="radiogroup" aria-label="Tipo de servicio">
+          <button type="button" class="cotizador__option" data-value="aeropuertos">
+            <span class="cotizador__option-icon">✈️</span>
+            <span class="cotizador__option-label">Aeropuertos</span>
+          </button>
+          <button type="button" class="cotizador__option" data-value="eventos-deportivos">
+            <span class="cotizador__option-icon">🏟️</span>
+            <span class="cotizador__option-label">Eventos deportivos</span>
+          </button>
+          <button type="button" class="cotizador__option" data-value="eventos">
+            <span class="cotizador__option-icon">🎉</span>
+            <span class="cotizador__option-label">Eventos</span>
+          </button>
+          <button type="button" class="cotizador__option" data-value="egresados">
+            <span class="cotizador__option-icon">🎓</span>
+            <span class="cotizador__option-label">Egresados / Escolar</span>
+          </button>
+          <button type="button" class="cotizador__option" data-value="empresarial">
+            <span class="cotizador__option-icon">💼</span>
+            <span class="cotizador__option-label">Empresarial</span>
+          </button>
+          <button type="button" class="cotizador__option" data-value="otro">
+            <span class="cotizador__option-icon">🧭</span>
+            <span class="cotizador__option-label">Otro</span>
+          </button>
+        </div>
+        <p class="cotizador__error" data-error-for="servicio" hidden>Elegí un tipo de servicio para continuar.</p>
+
+        <button type="button" class="cotizador__ghost-btn" id="btnNoSe">
+          💬 No sé por dónde empezar — chateá con nosotros
+        </button>
+      </div>
+
+      <!-- PASO 2: Datos del viaje -->
+      <div class="cotizador__panel" data-panel="2" hidden>
+        <h2 class="cotizador__panel-title">Contanos los detalles de tu viaje</h2>
+
+        <div class="cotizador__row">
+          <div class="cotizador__field">
+            <label for="fOrigen">Origen <span class="req">*</span></label>
+            <input type="text" id="fOrigen" placeholder="Ej: Rosario" required>
+            <p class="cotizador__error" data-error-for="fOrigen" hidden></p>
+          </div>
+          <div class="cotizador__field">
+            <label for="fDestino">Destino <span class="req">*</span></label>
+            <input type="text" id="fDestino" placeholder="Ej: Fighiera" required>
+            <p class="cotizador__error" data-error-for="fDestino" hidden></p>
+          </div>
+        </div>
+
+        <div class="cotizador__row">
+          <div class="cotizador__field">
+            <label for="fFecha">Fecha <span class="req">*</span></label>
+            <input type="date" id="fFecha" required>
+            <p class="cotizador__error" data-error-for="fFecha" hidden></p>
+          </div>
+          <div class="cotizador__field">
+            <label for="fHoraSalida">Hora aprox. de salida</label>
+            <input type="time" id="fHoraSalida">
+          </div>
+          <div class="cotizador__field">
+            <label for="fHoraLlegada">Hora aprox. de llegada</label>
+            <input type="time" id="fHoraLlegada">
+          </div>
+        </div>
+
+        <div class="cotizador__row">
+          <div class="cotizador__field">
+            <label for="fPersonas">Cantidad de personas <span class="req">*</span></label>
+            <select id="fPersonas" required>
+              <option value="">Seleccioná...</option>
+              <option value="1-4">1 a 4</option>
+              <option value="5-10">5 a 10</option>
+              <option value="11-15">11 a 15</option>
+              <option value="16-19">16 a 19</option>
+              <option value="+19">Más de 19</option>
+            </select>
+            <p class="cotizador__error" data-error-for="fPersonas" hidden></p>
+          </div>
+        </div>
+
+        <!-- Bloque opcional de vuelo, solo si el servicio es "aeropuertos" -->
+        <div class="cotizador__flight" id="bloqueVuelo" hidden>
+          <label class="cotizador__toggle">
+            <input type="checkbox" id="fTieneVuelo">
+            <span>Ya tengo el vuelo confirmado <span class="cotizador__optional">(opcional)</span></span>
+          </label>
+          <div class="cotizador__row cotizador__flight-fields" id="camposVuelo" hidden>
+            <div class="cotizador__field">
+              <label for="fVueloNumero">Aerolínea y N° de vuelo</label>
+              <input type="text" id="fVueloNumero" placeholder="Ej: Aerolíneas AR1234">
+            </div>
+            <div class="cotizador__field">
+              <label for="fVueloHorario">Horario del vuelo</label>
+              <input type="time" id="fVueloHorario">
+            </div>
+          </div>
+        </div>
+
+        <p class="cotizador__label-block">Equipaje <span class="req">*</span></p>
+        <p class="cotizador__hint">Nos ayuda a organizar el espacio del micro</p>
+        <div class="cotizador__grid cotizador__grid--stack" id="equipajeGrid" role="radiogroup" aria-label="Equipaje">
+          <button type="button" class="cotizador__option cotizador__option--row" data-value="sin-equipaje">
+            <span class="cotizador__option-icon">🎒</span>
+            <span class="cotizador__option-text">
+              <strong>Sin equipaje</strong>
+              <small>Solo bolso de mano o mochila</small>
+            </span>
+          </button>
+          <button type="button" class="cotizador__option cotizador__option--row" data-value="1-valija">
+            <span class="cotizador__option-icon">🧳</span>
+            <span class="cotizador__option-text">
+              <strong>1 valija por persona</strong>
+              <small>Entra sin problema en el porta-equipaje</small>
+            </span>
+          </button>
+          <button type="button" class="cotizador__option cotizador__option--row" data-value="mas-de-1-valija">
+            <span class="cotizador__option-icon">🧳</span>
+            <span class="cotizador__option-text">
+              <strong>Más de 1 valija por persona</strong>
+              <small>Puede requerir usar los últimos asientos</small>
+            </span>
+          </button>
+        </div>
+        <p class="cotizador__error" data-error-for="equipaje" hidden>Elegí una opción de equipaje.</p>
+
+        <div class="cotizador__actions">
+          <button type="button" class="cotizador__btn-secondary" data-back>← Volver</button>
+          <button type="button" class="cotizador__btn-primary" data-next="3">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- PASO 3: Datos personales -->
+      <div class="cotizador__panel" data-panel="3" hidden>
+        <h2 class="cotizador__panel-title">Tus datos de contacto</h2>
+
+        <div class="cotizador__row">
+          <div class="cotizador__field">
+            <label for="fNombre">Nombre <span class="req">*</span></label>
+            <input type="text" id="fNombre" placeholder="Ej: Santiago" required autocomplete="given-name">
+            <p class="cotizador__error" data-error-for="fNombre" hidden></p>
+          </div>
+          <div class="cotizador__field">
+            <label for="fApellido">Apellido <span class="req">*</span></label>
+            <input type="text" id="fApellido" placeholder="Ej: García" required autocomplete="family-name">
+            <p class="cotizador__error" data-error-for="fApellido" hidden></p>
+          </div>
+        </div>
+
+        <div class="cotizador__row">
+          <div class="cotizador__field">
+            <label for="fWhatsapp">WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="fWhatsapp" placeholder="Ej: 3413341317" inputmode="numeric" required autocomplete="tel">
+            <p class="cotizador__error" data-error-for="fWhatsapp" hidden></p>
+          </div>
+          <div class="cotizador__field">
+            <label for="fDni">DNI <span class="req">*</span></label>
+            <input type="text" id="fDni" placeholder="Ej: 30123456" inputmode="numeric" required>
+            <p class="cotizador__error" data-error-for="fDni" hidden></p>
+          </div>
+        </div>
+
+        <div class="cotizador__actions">
+          <button type="button" class="cotizador__btn-secondary" data-back>← Volver</button>
+          <button type="button" class="cotizador__btn-primary" data-next="4">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- PASO 4: Confirmar -->
+      <div class="cotizador__panel" data-panel="4" hidden>
+        <h2 class="cotizador__panel-title">Revisá tu consulta</h2>
+
+        <div class="cotizador__summary">
+          <h3>🚐 Tu viaje</h3>
+          <dl class="cotizador__summary-list" id="resumenViaje"></dl>
+        </div>
+
+        <div class="cotizador__summary">
+          <h3>👤 Tus datos</h3>
+          <dl class="cotizador__summary-list" id="resumenDatos"></dl>
+        </div>
+
+        <p class="cotizador__note">💬 Al tocar el botón se abre <strong>tu WhatsApp</strong> con el mensaje listo. Solo tenés que enviarlo y te respondemos <strong>en menos de 24 hs</strong>.</p>
+
+        <div class="cotizador__actions cotizador__actions--stack">
+          <a href="#" class="cotizador__btn-whatsapp" id="btnEnviarWhatsapp" target="_blank" rel="noopener">💬 Abrir WhatsApp y enviar consulta</a>
+          <button type="button" class="cotizador__btn-secondary" data-back>← Volver y editar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer" id="contacto">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="navbar__logo">
+          <img src="assets/img/logo-nuevo-destino.png" alt="Nuevo Destino Viajes">
+        </a>
+        <p>Una empresa familiar de Rosario dedicada a traslados y turismo, con infraestructura propia y un equipo comprometido con cada viaje.</p>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="index.html#empresa">Quiénes somos</a></li>
+            <li><a href="index.html#">Nuestra flota</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="traslado.html">Traslado</a></li>
+            <li><a href="agencia.html">Agencia</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contacto</h4>
+          <ul>
+            <li>(0341) 334-1317 / 507-9587</li>
+            <li>Blvd. 27 de Febrero 2265, S2001 Rosario, Santa Fe</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Nuevo Destino Viajes. Todos los derechos reservados.</span>
+      <span>Rosario, Santa Fe, Argentina</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5493413341317?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Escribinos por WhatsApp al +54 9 3413 34-1317">
+  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16.04 4C9.4 4 4 9.4 4 16.04c0 2.32.65 4.49 1.78 6.34L4 28l5.78-1.74A11.97 11.97 0 0 0 16.04 28c6.64 0 12.04-5.4 12.04-12.04S22.68 4 16.04 4zm0 21.86c-2.04 0-3.95-.58-5.57-1.6l-.4-.24-3.42 1.03 1.05-3.33-.26-.42a9.77 9.77 0 0 1-1.6-5.36c0-5.42 4.4-9.82 9.82-9.82a9.78 9.78 0 0 1 9.82 9.82c-.01 5.42-4.41 9.92-9.44 9.92zm5.38-7.36c-.3-.15-1.74-.86-2-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.63.07-1.7-.85-2.82-1.52-3.94-3.45-.3-.51.3-.47.86-1.57.1-.2.05-.37-.05-.52-.1-.15-.66-1.6-.9-2.15-.24-.55-.48-.47-.66-.48-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.07 3.16 5.08 4.3 2.5.96 2.5.64 2.95.6.45-.05 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.25-.16-.55-.31z"/></svg>
+</a>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cotizador.js"></script>
+<script src="js/i18n-pages.js"></script>
+</body>
+</html>

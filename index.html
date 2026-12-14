@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuevo Destino Viajes — Traslados y Turismo en Rosario</title>
+<link rel="icon" type="image/png" href="assets/img/logo-nuevo-destino.png">
+<link rel="apple-touch-icon" href="assets/img/logo-nuevo-destino.png">
 <meta name="description" content="Grupo Nuevo Destino: traslados corporativos y agencia de viajes en Rosario. Flota propia, monitoreo satelital 24/7 y más de 56.000 viajes realizados.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,15 +14,33 @@
 
 <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/pages/site-theme.css">
+  <link rel="stylesheet" href="css/pages/destination-game.css">
 </head>
 <body>
+
+<!-- ======================= BANNER DE TEMA ESPECIAL ======================= -->
+<!-- Lo completa/muestra main.js según el tema "Publicado" vigente en el admin -->
+<div id="siteTheme" class="site-theme" hidden>
+  <div class="container site-theme__inner">
+    <div class="site-theme__text">
+      <span id="siteThemeName" class="site-theme__name"></span>
+      <p class="site-theme__copy">
+        <strong id="siteThemeTitle" class="site-theme__title"></strong>
+        <span id="siteThemeMessage" class="site-theme__message"></span>
+      </p>
+    </div>
+    <p id="siteThemeCountdown" class="site-theme__countdown" hidden></p>
+    <a id="siteThemeButton" href="#" class="site-theme__button" hidden></a>
+  </div>
+</div>
 
 <!-- ======================= TOP BAR ======================= -->
 <div class="topbar">
   <div class="container topbar__inner">
     <div class="topbar__item topbar__schedule">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
-      <span data-i18n="topbar_schedule">Lunes a viernes de 09 a 17 hs | Sábado de 09 a 13 hs · Línea de contacto (0341) 334-1317 / 507-9587</span>
+      <span data-i18n="topbar_schedule">Lunes a viernes de 09 a 19 hs | Sábado de 09 a 12 hs · Línea de contacto (0341) 334-1317 / 507-9587</span>
     </div>
 
     <div class="topbar__right">
@@ -51,15 +71,16 @@
         </a>
         <ul class="dropdown">
           <li><a href="#empresa" data-i18n="nav_empresa_quienes">Quiénes somos</a></li>
-           <li><a href="traslado.html#flota-vehiculos" data-i18n="nav_empresa_flota">Nuestra flota</a></li>
+          <li><a href="#" data-i18n="nav_empresa_flota">Nuestra flota</a></li>
         </ul>
       </li>
-      <li><a href="traslado.html" class="navbar__link" data-i18n="nav_traslado">Traslados</a></li>
+      <li><a href="traslado.html" class="navbar__link" data-i18n="nav_traslado">Traslado</a></li>
       <li><a href="agencia.html" class="navbar__link" data-i18n="nav_agencia">Agencia</a></li>
       <li><a href="#contacto" class="navbar__link" data-i18n="nav_contacto">Contacto</a></li>
     </ul>
 
     <div class="navbar__actions">
+      <a href="cotizador.html" class="btn btn--dark navbar__cta">Cotizar mi viaje</a>
       <div class="lang-switch navbar__lang" aria-label="Selector de idioma">
         <button type="button" data-lang-btn="es" class="is-active">ES</button>
         <span>/</span>
@@ -210,6 +231,44 @@
   </div>
 </section>
 
+<!-- ======================= JUEGO: ¿QUÉ DESTINO SOS? ======================= -->
+<section class="destination-game-promo">
+  <div class="container destination-game-promo__inner">
+    <div class="destination-game-promo__text">
+      <span class="eyebrow">Jugá y descubrí</span>
+      <h2 class="destination-game-promo__title">¿Qué destino <span class="accent">sos</span>?</h2>
+      <p class="destination-game-promo__desc">Respondé 4 preguntas rápidas y te recomendamos el viaje ideal para vos.</p>
+    </div>
+    <button type="button" id="openDestinationGame" class="btn btn--dark">Jugar ahora →</button>
+  </div>
+</section>
+
+<!-- Modal del juego (lo completa main.js) -->
+<div class="destination-game-modal" id="destinationGameModal" hidden role="dialog" aria-modal="true" aria-label="¿Qué destino sos?">
+  <div class="destination-game-modal__backdrop" data-destination-close></div>
+  <div class="destination-game-modal__box">
+    <button type="button" class="destination-game-modal__close" data-destination-close aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <p class="destination-game-modal__progress" id="destinationProgress"></p>
+
+    <div id="destinationQuiz">
+      <h3 class="destination-game-modal__question" id="destinationQuestion"></h3>
+      <div class="destination-game-modal__answers" id="destinationAnswers"></div>
+    </div>
+
+    <div id="destinationResult" hidden>
+      <h3 class="destination-game-modal__result-title" id="destinationResultTitle"></h3>
+      <p class="destination-game-modal__result-text" id="destinationResultText"></p>
+      <div class="destination-game-modal__result-actions">
+        <a href="#" id="destinationResultLink" class="btn btn--dark">Ver paquete recomendado →</a>
+        <button type="button" id="restartDestinationGame" class="destination-game-modal__restart">Volver a jugar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ======================= FOOTER ======================= -->
 <footer class="footer" id="contacto">
   <div class="container">
@@ -238,27 +297,14 @@
           </ul>
         </div>
 
-       <div class="footer__col footer__col--contacto">
-  <h4 data-i18n="footer_col3_title">Contacto</h4>
-
-  <ul class="footer__contact-list">
-    <li>
-      <a href="tel:+5493413341317" class="footer__phone">
-        +54 9 341 3 34-1317
-      </a>
-    </li>
-
-    <li>
-      <a href="tel:+5493413079587" class="footer__phone">
-        +54 9 3413 07-9587
-      </a>
-    </li>
-
-    <li data-i18n="topbar_address">
-      Blvd. 27 de Febrero 2265, S2001 Rosario, Santa Fe
-    </li>
-  </ul>
-</div>
+        <div class="footer__col">
+          <h4 data-i18n="footer_col3_title">Contacto</h4>
+          <ul>
+            <li>(0341) 334-1317 / 507-9587</li>
+            <li data-i18n="topbar_address">Blvd. 27 de Febrero 2265, S2001 Rosario, Santa Fe</li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <div class="footer__bottom">
@@ -276,5 +322,6 @@
 
 <script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
+<script src="js/i18n-pages.js"></script>
 </body>
 </html>

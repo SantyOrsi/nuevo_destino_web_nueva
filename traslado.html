@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Traslado — Nuevo Destino Viajes</title>
+<link rel="icon" type="image/png" href="assets/img/logo-nuevo-destino.png">
+<link rel="apple-touch-icon" href="assets/img/logo-nuevo-destino.png">
 <meta name="description" content="Traslados corporativos, ejecutivos y grupales en Rosario. Flota propia de última generación, conductores habilitados y soporte 24hs.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +14,6 @@
 
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/pages/traslado.css">
-<link rel="stylesheet" href="css/pages/flota.css">
 </head>
 <body>
 
@@ -51,7 +52,7 @@
         </a>
         <ul class="dropdown">
           <li><a href="index.html#empresa" data-i18n="nav_empresa_quienes">Quiénes somos</a></li>
-          <li><a href="#flota-vehiculos" data-i18n="nav_empresa_flota">Nuestra flota</a></li>
+          <li><a href="flota.html" data-i18n="nav_empresa_flota">Nuestra flota</a></li>
         </ul>
       </li>
       <li><a href="traslado.html" class="navbar__link navbar__link--active" data-i18n="nav_traslado">Traslado</a></li>
@@ -84,6 +85,7 @@
         <span class="accent-yellow">Traslados</span>
       </h1>
       <p class="tras-hero__desc">Soluciones profesionales de transporte para empresas, grupos y eventos. Flota propia con unidades de última generación, conductores habilitados y soporte operativo las 24 horas del día.</p>
+      <a href="flota.html" class="btn btn--dark tras-hero__btn">Ver flota</a>
     </div>
   </div>
 </section>
@@ -114,7 +116,6 @@
         <div class="tras-card__icon">🏢</div>
         <h3 class="tras-card__title">Corporativo</h3>
         <ul class="tras-card__list">
-           <li class="tras-card__highlight"> Traslado diario de personal</li>
           <li>Servicios regulares con convenio</li>
           <li>Traslados ejecutivos</li>
           <li>Movilidad para eventos empresariales</li>
@@ -127,7 +128,7 @@
         <h3 class="tras-card__title">Alquiler de unidades</h3>
         <ul class="tras-card__list">
           <li>Alquiler de vans / combis</li>
-          <li>Minibuses 15 a 24 pasajeros</li>
+          <li>Minibuses 15 a 28 pasajeros</li>
           <li>Micros interurbanos</li>
           <li>Larga distancia piso elevado / doble piso</li>
         </ul>
@@ -157,7 +158,7 @@
         <span class="tras-premium__eyebrow">Servicio exclusivo</span>
         <h2 class="tras-premium__title">Nuevo Destino <em>Premium.</em></h2>
         <p class="tras-premium__desc">Experiencia de traslado de nivel internacional para ejecutivos, celebridades y eventos de alto perfil. Discreción, confort y puntualidad sin compromisos.</p>
-        <a href="https://wa.me/5493413079587?text=Hola%2C%20quiero%20consultar%20sobre%20el%20servicio%20premium%20de%20traslado" target="_blank" rel="noopener" class="tras-premium__btn">Consultar Premium →</a>
+        <a href="#" class="tras-premium__btn">Consultar Premium →</a>
       </div>
 
       <div class="tras-premium__right">
@@ -203,249 +204,8 @@
   </div>
 </section>
 
-<!-- ======================= NUESTRA FLOTA ======================= -->
-<section class="flota-banner-section" id="flota-vehiculos">
-  <div class="container">
-    <span class="eyebrow">Categoría</span>
-    <h2 class="tras-section-title">Nuestra <span class="accent-yellow">Flota</span></h2>
-    <p class="tras-section-desc">+25 unidades propias. Desde autos ejecutivos hasta buses de doble piso, con la tecnología y la seguridad que tu traslado necesita.</p>
-  </div>
-
-  <!-- ======================= BANNER IMPORTANTE ======================= -->
-  <div class="flota-banner">
-    <div class="container">
-      <div class="flota-banner__card">
-        <div class="flota-banner__icon">⚡</div>
-        <div class="flota-banner__content">
-          <h3>Todas nuestras unidades incluyen</h3>
-          <div class="flota-banner__items">
-            <div class="flota-banner__item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              Habilitaciones vigentes: Municipal, Provincial y Nacional
-            </div>
-            <div class="flota-banner__item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              Documentación al día y seguros reglamentarios
-            </div>
-            <div class="flota-banner__item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              WiFi de alta velocidad mediante tecnología Starlink
-            </div>
-            <div class="flota-banner__item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              Sistema satelital con link de ubicación en tiempo real para el contratante
-            </div>
-            <div class="flota-banner__item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              Botón de pánico homologado
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================= GRILLA DE VEHÍCULOS ======================= -->
-  <div class="flota-grid-section">
-    <div class="container">
-
-      <!-- Categoría: Autos -->
-      <div class="flota-categoria">
-        <span class="eyebrow">Categoría</span>
-        <h2 class="flota-cat-title">Autos <span class="flota-accent">Ejecutivos</span></h2>
-      </div>
-      <div class="flota-grid">
-
-        <div class="flota-card" onclick="abrirModal('corolla')">
-          <div class="flota-card__img flota-card__img--corolla">
-            <span class="flota-card__badge">Ejecutivo</span>
-            <div class="flota-card__overlay-hint">Ver detalles</div>
-          </div>
-          <div class="flota-card__body">
-            <p class="flota-card__tipo">Auto ejecutivo</p>
-            <h3>Toyota Corolla SEG HEV</h3>
-            <div class="flota-card__specs">
-              <span>👥 Hasta 3 pasajeros</span>
-              <span>🌿 Híbrido</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flota-card" onclick="abrirModal('mercedes_c')">
-          <div class="flota-card__img flota-card__img--mercedes-c">
-            <span class="flota-card__badge flota-card__badge--vip">VIP</span>
-            <div class="flota-card__overlay-hint">Ver detalles</div>
-          </div>
-          <div class="flota-card__body">
-            <p class="flota-card__tipo">Auto VIP</p>
-            <h3>Mercedes-Benz Clase C</h3>
-            <div class="flota-card__specs">
-              <span>👥 Hasta 3 pasajeros</span>
-              <span>⭐ Premium</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Categoría: Van -->
-      <div class="flota-categoria">
-        <span class="eyebrow">Categoría</span>
-        <h2 class="flota-cat-title">Van <span class="flota-accent">Ejecutiva</span></h2>
-      </div>
-      <div class="flota-grid">
-
-        <div class="flota-card" onclick="abrirModal('hiace')">
-          <div class="flota-card__img flota-card__img--hiace">
-            <span class="flota-card__badge">Van ejecutiva</span>
-            <div class="flota-card__overlay-hint">Ver detalles</div>
-          </div>
-          <div class="flota-card__body">
-            <p class="flota-card__tipo">Van ejecutiva</p>
-            <h3>Toyota Hiace Wagon</h3>
-            <div class="flota-card__specs">
-              <span>👥 7 pasajeros</span>
-              <span>🎯 Grupos reducidos</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Categoría: Minibuses -->
-      <div class="flota-categoria">
-        <span class="eyebrow">Categoría</span>
-        <h2 class="flota-cat-title">Mini<span class="flota-accent">buses</span></h2>
-      </div>
-      <div class="flota-grid">
-
-        <div class="flota-card" onclick="abrirModal('transit')">
-          <div class="flota-card__img flota-card__img--transit">
-            <span class="flota-card__badge">15 pasajeros</span>
-            <div class="flota-card__overlay-hint">Ver detalles</div>
-          </div>
-          <div class="flota-card__body">
-            <p class="flota-card__tipo">Minibús 15 pax</p>
-            <h3>Ford Transit</h3>
-            <div class="flota-card__specs">
-              <span>👥 15 pasajeros</span>
-              <span>🛣️ Media distancia</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flota-card" onclick="abrirModal('sprinter')">
-          <div class="flota-card__img flota-card__img--sprinter">
-            <span class="flota-card__badge">19 pasajeros</span>
-            <div class="flota-card__overlay-hint">Ver detalles</div>
-          </div>
-          <div class="flota-card__body">
-            <p class="flota-card__tipo">Minibús 19 pax</p>
-            <h3>Mercedes-Benz Sprinter</h3>
-            <div class="flota-card__specs">
-              <span>👥 19 pasajeros</span>
-              <span>🏢 Corporativo</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flota-card" onclick="abrirModal('saldivia')">
-          <div class="flota-card__img flota-card__img--saldivia">
-            <span class="flota-card__badge">24 pasajeros</span>
-            <div class="flota-card__overlay-hint">Ver detalles</div>
-          </div>
-          <div class="flota-card__body">
-            <p class="flota-card__tipo">Minibús 24 pax</p>
-            <h3>Saldivia Minibús</h3>
-            <div class="flota-card__specs">
-              <span>👥 24 pasajeros</span>
-              <span>🧳 Bodega amplia</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-      
-      <!-- Categoría: Buses Interurbanos -->
-<div class="flota-categoria">
-  <span class="eyebrow">Categoría</span>
-  <h2 class="flota-cat-title">Buses <span class="flota-accent">Interurbanos</span></h2>
-</div>
-
-<div class="flota-grid">
-
-  <div class="flota-card" onclick="abrirModal('metalsur')">
-    <div class="flota-card__img flota-card__img--metalsur">
-      <span class="flota-card__badge">41 pasajeros</span>
-      <div class="flota-card__overlay-hint">Ver detalles</div>
-    </div>
-
-    <div class="flota-card__body">
-      <p class="flota-card__tipo">Bus interurbano</p>
-      <h3>Carrocería Metalsur</h3>
-
-      <div class="flota-card__specs">
-        <span>👥 41-50 pasajeros</span>
-        <span>🏫 Escolar / Institucional</span>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-
-
-    <!-- Categoría: Buses de Larga Distancia -->
-<div class="flota-categoria">
-  <span class="eyebrow">Categoría</span>
-  <h2 class="flota-cat-title">Buses de <span class="flota-accent">Larga Distancia</span></h2>
-</div>
-
-<div class="flota-grid">
-
-  <div class="flota-card" onclick="abrirModal('comil')">
-    <div class="flota-card__img flota-card__img--comil">
-      <span class="flota-card__badge">48 pasajeros</span>
-      <div class="flota-card__overlay-hint">Ver detalles</div>
-    </div>
-
-    <div class="flota-card__body">
-      <p class="flota-card__tipo">Bus piso elevado</p>
-      <h3>Carrocería Comil</h3>
-
-      <div class="flota-card__specs">
-        <span>👥 48 pasajeros</span>
-        <span>💺 Semicama</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="flota-card" onclick="abrirModal('marcopolo')">
-    <div class="flota-card__img flota-card__img--marcopolo">
-      <span class="flota-card__badge">60 pasajeros</span>
-      <div class="flota-card__overlay-hint">Ver detalles</div>
-    </div>
-
-    <div class="flota-card__body">
-      <p class="flota-card__tipo">Bus doble piso</p>
-      <h3>Marcopolo / Niccolo</h3>
-
-      <div class="flota-card__specs">
-        <span>👥 60 pasajeros</span>
-        <span>🛏️ Cama + Semicama</span>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ======================= SERVICIOS ESPECIALES ======================= -->
-<section class="tras-especiales" id="servicios-especiales">
+<section class="tras-especiales" id="flota">
   <div class="container">
     <span class="eyebrow">Servicios especializados</span>
     <h2 class="tras-section-title">Servicios <span class="accent-yellow">Especiales</span></h2>
@@ -497,96 +257,6 @@
   </div>
 </section>
 
-<!-- ======================= FORMULARIO DE CONTACTO ======================= -->
-<section class="tras-contacto" id="contacto-form">
-  <div class="container tras-contacto__inner">
-
-    <div class="tras-contacto__text">
-      <span class="eyebrow">Contacto</span>
-      <h2 class="tras-section-title">¿Necesitás un <span class="accent-yellow">traslado?</span></h2>
-      <p>Completá el formulario y nos comunicamos con vos a la brevedad para darte una solución a medida.</p>
-
-      <div class="tras-contacto__datos">
-        <div class="tras-contacto__dato">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.08-.54a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          <span>(0341) 334-1317</span>
-        </div>
-        <div class="tras-contacto__dato">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Blvd. 27 de Febrero 2265, Rosario</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Formulario que envía al mail -->
-    <form class="tras-form" id="trasForm" action="https://formsubmit.co/info@nuevodestinoviajes.com" method="POST" novalidate>
-
-      <!-- Configuración de FormSubmit -->
-      <input type="hidden" name="_subject" value="Nueva consulta de traslado — Nuevo Destino Viajes">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-
-      <div class="tras-form__row">
-        <div class="tras-form__field">
-          <label for="tNombre">Nombre y apellido *</label>
-          <input type="text" id="tNombre" name="nombre_apellido" placeholder="Juan García" required>
-        </div>
-        <div class="tras-form__field">
-          <label for="tEmpresa">Empresa <span class="tras-form__opt">(opcional)</span></label>
-          <input type="text" id="tEmpresa" name="empresa" placeholder="Nombre de la empresa">
-        </div>
-      </div>
-
-      <div class="tras-form__row">
-        <div class="tras-form__field">
-          <label for="tEmail">Email *</label>
-          <input type="email" id="tEmail" name="email" placeholder="tucorreo@email.com" required>
-        </div>
-        <div class="tras-form__field">
-          <label for="tTelefono">Teléfono / WhatsApp *</label>
-          <input type="tel" id="tTelefono" name="telefono_whatsapp" placeholder="+54 341 000-0000" required>
-        </div>
-      </div>
-
-      <div class="tras-form__field">
-        <label for="tServicio">Tipo de servicio *</label>
-        <div class="tras-form__select-wrap">
-          <select id="tServicio" name="tipo_servicio" required>
-            <option value="" disabled selected>Seleccioná el servicio que necesitás</option>
-            <option value="Traslado corporativo regular">Traslado corporativo regular</option>
-            <option value="Traslado ejecutivo">Traslado ejecutivo</option>
-            <option value="Servicio premium">Servicio premium</option>
-            <option value="Alquiler de micro / van">Alquiler de micro / van</option>
-            <option value="Evento social / corporativo">Evento social / corporativo</option>
-            <option value="Excursión escolar">Excursión escolar</option>
-            <option value="Club / deporte">Club / deporte</option>
-            <option value="Otro">Otro</option>
-          </select>
-          <svg class="tras-form__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-        </div>
-      </div>
-
-      <div class="tras-form__field">
-        <label for="tMensaje">Mensaje <span class="tras-form__opt">(opcional)</span></label>
-        <textarea id="tMensaje" name="mensaje" rows="3" placeholder="Contanos más sobre tu necesidad: fechas, cantidad de pasajeros, destino..."></textarea>
-      </div>
-
-      <button type="submit" class="tras-form__submit" id="trasSubmit">
-        <span id="trasSubmitLabel">Enviar consulta</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-
-      <!-- Mensaje de éxito (oculto por defecto) -->
-      <div class="tras-form__success" id="trasSuccess" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-        ¡Consulta enviada! Nos comunicamos a la brevedad.
-      </div>
-
-    </form>
-
-  </div>
-</section>
-
 <!-- ======================= FOOTER ======================= -->
 <footer class="footer" id="contacto">
   <div class="container">
@@ -602,7 +272,7 @@
           <h4 data-i18n="footer_col1_title">Empresa</h4>
           <ul>
             <li><a href="index.html#empresa" data-i18n="nav_empresa_quienes">Quiénes somos</a></li>
-            <li><a href="#flota-vehiculos" data-i18n="nav_empresa_flota">Nuestra flota</a></li>
+            <li><a href="flota.html" data-i18n="nav_empresa_flota">Nuestra flota</a></li>
           </ul>
         </div>
         <div class="footer__col">
@@ -612,85 +282,21 @@
             <li><a href="index.html#agencia" data-i18n="nav_agencia">Agencia</a></li>
           </ul>
         </div>
-      <div class="footer__col footer__col--contacto">
-  <h4 data-i18n="footer_col3_title">Contacto</h4>
-
-  <ul class="footer__contact-list">
-    <li>
-      <a href="tel:+5493413341317" class="footer__phone">
-        +54 9 341 3 34-1317
-      </a>
-    </li>
-
-    <li>
-      <a href="tel:+5493413079587" class="footer__phone">
-        +54 9 3413 07-9587
-      </a>
-    </li>
-
-    <li data-i18n="topbar_address">
-      Blvd. 27 de Febrero 2265, S2001 Rosario, Santa Fe
-    </li>
-  </ul>
-</div>
-</footer>
-
-<!-- ======================= MODAL DETALLE VEHÍCULO ======================= -->
-<div class="flota-modal" id="flotaModal" hidden role="dialog" aria-modal="true">
-  <div class="flota-modal__backdrop" id="modalBackdrop"></div>
-  <div class="flota-modal__box">
-    <button class="flota-modal__close" id="modalClose" aria-label="Cerrar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-
-    <!-- Carrusel de fotos del vehículo -->
-    <div class="flota-carousel" id="flotaCarousel">
-      <div class="flota-carousel__track" id="carouselTrack"></div>
-
-      <!-- Botones prev/next -->
-      <button class="flota-carousel__btn flota-carousel__btn--prev" id="carouselPrev" aria-label="Anterior">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button class="flota-carousel__btn flota-carousel__btn--next" id="carouselNext" aria-label="Siguiente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-
-      <!-- Puntos indicadores -->
-      <div class="flota-carousel__dots" id="carouselDots"></div>
+        <div class="footer__col">
+          <h4 data-i18n="footer_col3_title">Contacto</h4>
+          <ul>
+            <li>(0341) 334-1317 / 507-9587</li>
+            <li data-i18n="topbar_address">Blvd. 27 de Febrero 2265, S2001 Rosario, Santa Fe</li>
+          </ul>
+        </div>
+      </div>
     </div>
-
-    <div class="flota-modal__body">
-      <p class="flota-modal__tipo" id="modalTipo"></p>
-      <h2 class="flota-modal__title" id="modalTitle"></h2>
-
-      <div class="flota-modal__specs" id="modalSpecs"></div>
-
-      <p class="flota-modal__desc" id="modalDesc"></p>
-
-      <div class="flota-modal__features">
-        <h4>Equipamiento</h4>
-        <ul id="modalFeatures"></ul>
-      </div>
-
-      <!-- Incluido en todas las unidades -->
-      <div class="flota-modal__siempre">
-        <h4>Incluido en todas las unidades</h4>
-        <ul>
-          <li>✅ Habilitaciones: Municipal, Provincial y Nacional</li>
-          <li>✅ Documentación al día</li>
-          <li>✅ WiFi Starlink de alta velocidad</li>
-          <li>✅ Monitoreo satelital con link en tiempo real</li>
-          <li>✅ Botón de pánico homologado</li>
-        </ul>
-      </div>
-
-      <a href="#" class="flota-modal__cta" id="modalCta" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-1.655-.828-2.644-1.48-3.644-3.35-.275-.475.275-.461.79-1.535.097-.196.047-.365-.048-.514-.097-.149-.659-1.588-.9-2.163-.237-.566-.48-.489-.66-.498-.168-.007-.36-.009-.55-.009-.19 0-.5.071-.762.356-.262.285-1.004 1.001-1.004 2.44 0 1.44 1.028 2.831 1.17 3.026.143.195 2.036 3.108 4.934 4.238 1.818.69 2.532.75 3.441.632.555-.07 1.71-.699 1.951-1.374.24-.674.24-1.252.168-1.372-.072-.12-.27-.195-.567-.344z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.127 1.535 5.854L.057 23.885l6.224-1.632A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.785 9.785 0 01-5.016-1.382l-.36-.214-3.736.979 1-3.643-.235-.373A9.78 9.78 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
-        Consultar este vehículo
-      </a>
+    <div class="footer__bottom">
+      <span data-i18n="footer_rights">© 2026 Nuevo Destino Viajes. Todos los derechos reservados.</span>
+      <span data-i18n="footer_madeby">Rosario, Santa Fe, Argentina</span>
     </div>
   </div>
-</div>
+</footer>
 
 <!-- ======================= WHATSAPP FLOTANTE ======================= -->
 <a href="https://wa.me/5493413341317?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20traslados" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Escribinos por WhatsApp al +54 9 3413 34-1317">
@@ -700,60 +306,6 @@
 
 <script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
-<script src="js/flota.js"></script>
-<script>
-  // Envío del formulario via AJAX (sin redirigir la página)
-  var form    = document.getElementById("trasForm");
-  var submit  = document.getElementById("trasSubmit");
-  var label   = document.getElementById("trasSubmitLabel");
-  var exito   = document.getElementById("trasSuccess");
-  exito.style.display = "none"; // Asegurar que arranque oculto, sin depender del atributo hidden
-
-  form.addEventListener("submit", function(e) {
-    e.preventDefault(); // Evitar el envío normal
-
-    // Validar campos obligatorios
-    var nombre   = document.getElementById("tNombre").value.trim();
-    var email    = document.getElementById("tEmail").value.trim();
-    var telefono = document.getElementById("tTelefono").value.trim();
-    var servicio = document.getElementById("tServicio").value;
-
-    if (!nombre || !email || !telefono || !servicio) {
-      alert("Por favor completá todos los campos obligatorios (*).");
-      return;
-    }
-
-    // Cambiar botón a estado de carga
-    submit.disabled = true;
-    label.textContent = "Enviando...";
-
-    // Armar los datos del form
-    var datos = new FormData(form);
-
-    // Enviar a FormSubmit via fetch (AJAX)
-    fetch("https://formsubmit.co/ajax/info@nuevodestinoviajes.com", {
-      method: "POST",
-      headers: { "Accept": "application/json" },
-      body: datos
-    })
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      if (data.success === "true" || data.success === true) {
-        // Ocultar formulario y mostrar mensaje de éxito
-        form.reset();
-        form.style.display = "none";
-        exito.style.display = "flex";
-      } else {
-        throw new Error("Error al enviar");
-      }
-    })
-    .catch(function() {
-      // En caso de error, restaurar el botón
-      submit.disabled = false;
-      label.textContent = "Enviar consulta";
-      alert("Hubo un error al enviar. Intentá de nuevo o contactanos por WhatsApp.");
-    });
-  });
-</script>
+<script src="js/i18n-pages.js"></script>
 </body>
 </html>
