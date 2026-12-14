@@ -1,0 +1,442 @@
+/* =========================================================
+   COTIZADOR — estilos propios de la página cotizador.html
+   Usa las variables de marca ya definidas en main.css
+   (con fallback por si esta hoja se carga sola)
+   ========================================================= */
+
+.cotizador {
+  --cot-yellow: var(--yellow, #F5C400);
+  --cot-ink: var(--ink, #0E0E0E);
+  --cot-black: var(--black, #1A1A1A);
+  --cot-border: #E4E1D8;
+  --cot-muted: #6B6B63;
+  --cot-danger: #C0392B;
+  --cot-bg: #FAF9F5;
+
+  background: var(--cot-bg);
+  padding: 56px 0 96px;
+  min-height: 70vh;
+}
+
+.cotizador__container {
+  max-width: 780px;
+}
+
+.cotizador__intro {
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+.cotizador__title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  color: var(--cot-ink);
+  margin: 10px 0 8px;
+}
+
+.cotizador__title .accent {
+  color: var(--cot-yellow);
+  -webkit-text-stroke: 0.6px var(--cot-ink);
+}
+
+.cotizador__subtitle {
+  font-family: "Barlow", sans-serif;
+  color: var(--cot-muted);
+  font-size: 16px;
+  margin: 0;
+}
+
+.cotizador__card {
+  background: #fff;
+  border: 1px solid var(--cot-border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 18px 40px -28px rgba(14, 14, 14, 0.35);
+}
+
+/* ---------- Progreso ---------- */
+.cotizador__steps {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 0 0 28px;
+  padding: 0;
+  counter-reset: none;
+}
+
+.cotizador__step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: #F1EFE7;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  color: var(--cot-muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cotizador__step-num {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  background: var(--cot-border);
+  color: var(--cot-ink);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cotizador__step-label {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cotizador__step.is-active {
+  background: var(--cot-ink);
+  color: #fff;
+}
+
+.cotizador__step.is-active .cotizador__step-num {
+  background: var(--cot-yellow);
+  color: var(--cot-ink);
+}
+
+.cotizador__step.is-done {
+  background: #FBF0BE;
+  color: var(--cot-ink);
+}
+
+.cotizador__step.is-done .cotizador__step-num {
+  background: var(--cot-yellow);
+}
+
+/* ---------- Paneles ---------- */
+.cotizador__panel-title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--cot-ink);
+  margin: 0 0 18px;
+}
+
+.req {
+  color: var(--cot-danger);
+}
+
+/* ---------- Grillas de opciones ---------- */
+.cotizador__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cotizador__grid--stack {
+  grid-template-columns: 1fr;
+}
+
+.cotizador__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1.5px solid var(--cot-border);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  color: var(--cot-ink);
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cotizador__option:hover {
+  border-color: var(--cot-yellow);
+}
+
+.cotizador__option.is-selected {
+  border-color: var(--cot-ink);
+  background: #FFF7D6;
+  box-shadow: inset 0 0 0 1.5px var(--cot-yellow);
+}
+
+.cotizador__option-icon {
+  font-size: 20px;
+}
+
+.cotizador__option-label {
+  font-weight: 600;
+}
+
+.cotizador__option--row {
+  align-items: flex-start;
+}
+
+.cotizador__option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cotizador__option-text small {
+  color: var(--cot-muted);
+  font-size: 13px;
+}
+
+.cotizador__label-block {
+  font-family: "Barlow", sans-serif;
+  font-weight: 600;
+  color: var(--cot-ink);
+  margin: 20px 0 2px;
+}
+
+.cotizador__hint {
+  color: var(--cot-muted);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+/* ---------- Campos de formulario ---------- */
+.cotizador__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.cotizador__field label {
+  display: block;
+  font-family: "Barlow", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--cot-ink);
+  margin-bottom: 6px;
+}
+
+.cotizador__field input,
+.cotizador__field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--cot-border);
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  color: var(--cot-ink);
+  background: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.cotizador__field input:focus,
+.cotizador__field select:focus {
+  outline: none;
+  border-color: var(--cot-yellow);
+  box-shadow: 0 0 0 3px rgba(245, 196, 0, 0.25);
+}
+
+.cotizador__field input.is-invalid,
+.cotizador__field select.is-invalid {
+  border-color: var(--cot-danger);
+}
+
+.cotizador__error {
+  color: var(--cot-danger);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+/* ---------- Bloque de vuelo opcional ---------- */
+.cotizador__flight {
+  border: 1px dashed var(--cot-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 4px 0 18px;
+  background: #FBFAF6;
+}
+
+.cotizador__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Barlow", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--cot-ink);
+  cursor: pointer;
+}
+
+.cotizador__toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cot-yellow);
+}
+
+.cotizador__optional {
+  font-weight: 400;
+  color: var(--cot-muted);
+}
+
+.cotizador__flight-fields {
+  margin: 14px 0 0;
+}
+
+/* ---------- Botón fantasma (no sé por dónde empezar) ---------- */
+.cotizador__ghost-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1.5px dashed var(--cot-border);
+  border-radius: 12px;
+  background: transparent;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  color: var(--cot-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.cotizador__ghost-btn:hover {
+  border-color: var(--cot-ink);
+  color: var(--cot-ink);
+}
+
+/* ---------- Acciones (continuar / volver) ---------- */
+.cotizador__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cotizador__actions--stack {
+  flex-direction: column;
+}
+
+.cotizador__btn-primary,
+.cotizador__btn-secondary,
+.cotizador__btn-whatsapp {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 26px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cotizador__btn-primary {
+  background: var(--cot-ink);
+  color: #fff;
+  margin-left: auto;
+}
+
+.cotizador__btn-primary:hover {
+  background: #000;
+}
+
+.cotizador__btn-secondary {
+  background: transparent;
+  color: var(--cot-ink);
+  border: 1.5px solid var(--cot-border);
+}
+
+.cotizador__btn-secondary:hover {
+  border-color: var(--cot-ink);
+}
+
+.cotizador__btn-whatsapp {
+  background: #25D366;
+  color: #fff;
+  text-align: center;
+}
+
+.cotizador__btn-whatsapp:hover {
+  background: #1EBE5A;
+}
+
+/* ---------- Resumen (paso 4) ---------- */
+.cotizador__summary {
+  border: 1px solid var(--cot-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  background: #FBFAF6;
+}
+
+.cotizador__summary h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 16px;
+  margin: 0 0 10px;
+  color: var(--cot-ink);
+}
+
+.cotizador__summary-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 8px;
+  column-gap: 16px;
+  margin: 0;
+}
+
+.cotizador__summary-list dt {
+  color: var(--cot-muted);
+  font-size: 14px;
+}
+
+.cotizador__summary-list dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--cot-ink);
+  text-align: right;
+  font-size: 14px;
+}
+
+.cotizador__note {
+  background: #FFF7D6;
+  border: 1px solid #F0DE8C;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--cot-ink);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .cotizador__card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .cotizador__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cotizador__step-label {
+    display: none;
+  }
+
+  .cotizador__step {
+    justify-content: center;
+  }
+
+  .cotizador__actions {
+    flex-direction: column;
+  }
+
+  .cotizador__btn-primary {
+    margin-left: 0;
+  }
+}
