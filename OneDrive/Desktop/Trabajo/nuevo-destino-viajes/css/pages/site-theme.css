@@ -1,0 +1,108 @@
+/* =========================================================
+   SITE THEME — banner de "tema especial" (Navidad, Verano, etc.)
+   Los colores los define main.js vía --theme-color / --theme-accent
+   (setProperty), tomados del tema cargado en el admin.
+   ========================================================= */
+
+.site-theme {
+  --theme-color: #F5C400;
+  --theme-accent: #1A1A1A;
+
+  background: var(--theme-color);
+  color: var(--theme-accent);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.site-theme[hidden] {
+  display: none;
+}
+
+.site-theme__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+.site-theme__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 10px;
+}
+
+.site-theme__name {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--theme-accent);
+  color: var(--theme-color);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.site-theme__copy {
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.site-theme__title {
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.site-theme__message {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.site-theme__countdown {
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.site-theme__countdown[hidden] {
+  display: none;
+}
+
+.site-theme__button {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--theme-color);
+  background: var(--theme-accent);
+  padding: 7px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.site-theme__button:hover {
+  opacity: 0.85;
+}
+
+.site-theme__button[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .site-theme__inner {
+    padding: 10px 16px;
+  }
+
+  .site-theme__copy {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin — Nuevo Destino Viajes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages/admin.css">
+<link rel="stylesheet" href="css/pages/admin-contenido.css">
+</head>
+<body class="admin-body">
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="adm-sidebar">
+  <div class="adm-sidebar__brand">
+    <img src="assets/img/logo-nuevo-destino.png" alt="Nuevo Destino" class="adm-sidebar__logo">
+    <span class="adm-sidebar__role">Panel Admin</span>
+  </div>
+
+  <nav class="adm-nav">
+    <a href="#" data-section="paquetes" class="adm-nav__item is-active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Paquetes
+    </a>
+
+    <a href="#" data-section="temas" class="adm-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      Temas especiales
+    </a>
+
+    <a href="#" data-section="ambientaciones" class="adm-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 17.58A5 5 0 0018 8h-1.26A8 8 0 104 16.25"/><path d="M8 21l4-6M12 21l4-6M16 21l2-6"/></svg>
+      Ambientaciones
+    </a>
+
+    <a href="#" data-section="juego" class="adm-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 10v4M4 12h4"/><circle cx="15" cy="10.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>
+      Juego "Qué destino sos"
+    </a>
+
+    <a href="agencia.html" class="adm-nav__item adm-nav__item--back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Volver al sitio
+    </a>
+  </nav>
+
+  <div class="adm-sidebar__user">
+    <div class="adm-avatar">A</div>
+    <div>
+      <p class="adm-sidebar__username" id="adm-username-display">Administrador</p>
+      <button id="logoutBtn" class="adm-sidebar__logout">Cerrar sesión</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ======================= MAIN ======================= -->
+<main class="adm-main">
+
+  <!-- ===== SECCIÓN: PAQUETES ===== -->
+  <section class="adm-section" data-section-panel="paquetes">
+    <div class="adm-topbar">
+      <h1 class="adm-topbar__title">Paquetes turísticos</h1>
+      <button class="adm-btn adm-btn--primary" id="newPackageBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Nuevo paquete
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="adm-stats">
+      <div class="adm-stat">
+        <span class="adm-stat__num" id="statTotal">0</span>
+        <span class="adm-stat__label">Paquetes activos</span>
+      </div>
+      <div class="adm-stat">
+        <span class="adm-stat__num" id="statInternacional">0</span>
+        <span class="adm-stat__label">Internacionales</span>
+      </div>
+      <div class="adm-stat">
+        <span class="adm-stat__num" id="statNacional">0</span>
+        <span class="adm-stat__label">Nacionales</span>
+      </div>
+    </div>
+
+    <!-- Package table -->
+    <div class="adm-table-wrap">
+      <table class="adm-table" id="packagesTable">
+        <thead>
+          <tr>
+            <th>Destino</th>
+            <th>Categoría</th>
+            <th>Duración</th>
+            <th>Precio desde</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="packagesBody">
+          <!-- Filas generadas por JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN: TEMAS ESPECIALES ===== -->
+  <section class="adm-section" data-section-panel="temas" hidden>
+    <div class="adm-topbar">
+      <h1 class="adm-topbar__title">Temas especiales</h1>
+      <button class="adm-btn adm-btn--primary" id="newTemaBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Nuevo tema
+      </button>
+    </div>
+    <p class="adm-section__hint">Se muestra en el banner del inicio el tema "Publicado" cuya vigencia incluya la fecha de hoy. Si hay varios vigentes a la vez, se toma el de fecha de inicio más reciente.</p>
+
+    <div class="adm-table-wrap">
+      <table class="adm-table" id="temasTable">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Título del banner</th>
+            <th>Vigencia</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="temasBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN: AMBIENTACIONES ===== -->
+  <section class="adm-section" data-section-panel="ambientaciones" hidden>
+    <div class="adm-topbar">
+      <h1 class="adm-topbar__title">Ambientación de época</h1>
+      <button class="adm-btn adm-btn--primary" id="newAmbientacionBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Nueva ambientación
+      </button>
+    </div>
+    <p class="adm-section__hint">Agrega un efecto visual (nieve, hojas, olas, etc.) en la portada del inicio durante el rango de fechas elegido. Evitá superponer fechas entre dos ambientaciones publicadas.</p>
+
+    <div class="adm-table-wrap">
+      <table class="adm-table" id="ambientacionesTable">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Vigencia</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="ambientacionesBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN: JUEGO "QUÉ DESTINO SOS" ===== -->
+  <section class="adm-section" data-section-panel="juego" hidden>
+    <div class="adm-topbar">
+      <h1 class="adm-topbar__title">Juego "Qué destino sos"</h1>
+      <button class="adm-btn adm-btn--primary" id="saveJuegoBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        Guardar cambios
+      </button>
+    </div>
+    <p class="adm-section__hint">
+      Cada pregunta tiene 4 respuestas fijas, una por categoría. Gana la categoría más elegida por el usuario.
+      El <strong>paquete asociado</strong> es opcional: si lo cargás, se recomienda ese paquete puntual cuando esa categoría gana; si lo dejás vacío, se muestra el resultado genérico.
+      Si cargás el paquete en más de una respuesta de la misma categoría, se usa el de la <strong>última</strong> pregunta que el usuario haya respondido con esa categoría.
+    </p>
+
+    <div id="juegoPreguntas"></div>
+
+    <button type="button" class="adm-btn adm-btn--ghost" id="addPreguntaBtn" style="margin-top:12px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+      Agregar pregunta
+    </button>
+  </section>
+
+</main>
+
+<!-- ======================= MODAL NUEVO/EDITAR PAQUETE ======================= -->
+<div class="adm-modal" id="packageModal" hidden role="dialog" aria-modal="true">
+  <div class="adm-modal__backdrop" id="packageBackdrop"></div>
+  <div class="adm-modal__box">
+
+    <div class="adm-modal__header">
+      <h2 id="modalTitle">Nuevo paquete</h2>
+      <button class="adm-modal__close" id="modalClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form class="adm-pkg-form" id="packageForm" novalidate>
+      <input type="hidden" id="pkgFirestoreId" name="firestoreId">
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="pkgNombre">Nombre del paquete *</label>
+          <input type="text" id="pkgNombre" name="nombre" placeholder="Ej: Bariloche Clásico" required>
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="pkgCategoria">Categoría *</label>
+          <select id="pkgCategoria" name="categoria" required>
+            <option value="" disabled selected>Seleccioná</option>
+            <option value="nacional">Nacional</option>
+            <option value="internacional">Internacional</option>
+            <option value="grupal">Grupal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="pkgDuracion">Duración</label>
+          <input type="text" id="pkgDuracion" name="duracion" placeholder="Ej: 7 días">
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="pkgPrecio">Precio desde *</label>
+          <input type="text" id="pkgPrecio" name="precio" placeholder="Ej: $850.000 o USD 1.200" required>
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__field">
+        <label for="pkgDesc">Descripción</label>
+        <textarea id="pkgDesc" name="descripcion" rows="3" placeholder="Breve descripción del paquete..."></textarea>
+      </div>
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="pkgIncluye">¿Qué incluye?</label>
+          <input type="text" id="pkgIncluye" name="incluye" placeholder="Ej: Vuelo incluido · Alojamiento">
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="pkgEstado">Estado</label>
+          <select id="pkgEstado" name="estado">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Archivos del paquete -->
+      <div class="adm-pkg-form__divider">Archivos del paquete</div>
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="pkgImagen">📷 Imagen de portada</label>
+          <div class="adm-file-wrap" id="wrapImagen">
+            <input type="file" id="pkgImagen" name="imagen" accept="image/*">
+            <span class="adm-file-label">Seleccionar imagen (JPG, PNG)</span>
+          </div>
+          <div class="adm-or-divider">o</div>
+          <input type="url" id="pkgImagenUrl" name="imagenUrlManual" placeholder="Pegá una URL de imagen (https://...)">
+          <div class="adm-file-preview" id="previewImagen"></div>
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="pkgFlyer">🗺️ Flyer del paquete</label>
+          <div class="adm-file-wrap" id="wrapFlyer">
+            <input type="file" id="pkgFlyer" name="flyer" accept="image/*,.pdf">
+            <span class="adm-file-label">Seleccionar flyer (JPG, PNG, PDF)</span>
+          </div>
+          <div class="adm-file-preview" id="previewFlyer"></div>
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__field">
+        <label for="pkgPdf">📄 Itinerario (PDF)</label>
+        <div class="adm-file-wrap" id="wrapPdf">
+          <input type="file" id="pkgPdf" name="pdf" accept=".pdf">
+          <span class="adm-file-label">Seleccionar PDF del itinerario</span>
+        </div>
+        <div class="adm-file-preview" id="previewPdf"></div>
+      </div>
+
+      <div class="adm-pkg-form__actions">
+        <button type="button" class="adm-btn adm-btn--ghost" id="cancelPackage">Cancelar</button>
+        <button type="submit" class="adm-btn adm-btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          <span id="submitLabel">Guardar paquete</span>
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<!-- ======================= MODAL NUEVO/EDITAR TEMA ======================= -->
+<div class="adm-modal" id="temaModal" hidden role="dialog" aria-modal="true">
+  <div class="adm-modal__backdrop" id="temaBackdrop"></div>
+  <div class="adm-modal__box">
+
+    <div class="adm-modal__header">
+      <h2 id="temaModalTitle">Nuevo tema</h2>
+      <button class="adm-modal__close" id="temaModalClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form class="adm-pkg-form" id="temaForm" novalidate>
+      <input type="hidden" id="temaFirestoreId">
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="temaNombre">Nombre interno *</label>
+          <input type="text" id="temaNombre" placeholder="Ej: Verano 2027" required>
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="temaEstado">Estado</label>
+          <select id="temaEstado">
+            <option value="borrador">Borrador</option>
+            <option value="publicado">Publicado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__field">
+        <label for="temaTitle">Título del banner *</label>
+        <input type="text" id="temaTitle" placeholder="Ej: Una ocasión para viajar" required>
+      </div>
+
+      <div class="adm-pkg-form__field">
+        <label for="temaMessage">Mensaje</label>
+        <textarea id="temaMessage" rows="2" placeholder="Ej: Descubrí nuestra propuesta especial."></textarea>
+      </div>
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="temaPrimaryColor">Color primario</label>
+          <input type="color" id="temaPrimaryColor" value="#F5C400">
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="temaAccentColor">Color de acento</label>
+          <input type="color" id="temaAccentColor" value="#1A1A1A">
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="temaStartDate">Vigencia desde *</label>
+          <input type="date" id="temaStartDate" required>
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="temaEndDate">Vigencia hasta *</label>
+          <input type="date" id="temaEndDate" required>
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__divider">Cuenta regresiva</div>
+
+      <div class="adm-pkg-form__field">
+        <label for="temaCountdownMode">Mostrar cuenta regresiva</label>
+        <select id="temaCountdownMode">
+          <option value="none">Sin cuenta regresiva</option>
+          <option value="end">Hasta el fin de la vigencia del tema</option>
+          <option value="custom">Hasta una fecha personalizada</option>
+          <option value="package">Hasta la salida de un paquete</option>
+        </select>
+      </div>
+
+      <div class="adm-pkg-form__field" id="wrapTemaCountdownDate" hidden>
+        <label for="temaCountdownDate">Fecha personalizada</label>
+        <input type="date" id="temaCountdownDate">
+      </div>
+
+      <div class="adm-pkg-form__field" id="wrapTemaPackage" hidden>
+        <label for="temaPackageId">Paquete de referencia</label>
+        <select id="temaPackageId">
+          <option value="">Seleccioná un paquete...</option>
+        </select>
+      </div>
+
+      <div class="adm-pkg-form__divider">Botón del banner (opcional)</div>
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="temaButtonText">Texto del botón</label>
+          <input type="text" id="temaButtonText" placeholder="Ej: Ver propuesta">
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="temaButtonLink">Link del botón</label>
+          <input type="text" id="temaButtonLink" placeholder="Ej: agencia.html o https://...">
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__actions">
+        <button type="button" class="adm-btn adm-btn--ghost" id="cancelTema">Cancelar</button>
+        <button type="submit" class="adm-btn adm-btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          <span id="temaSubmitLabel">Guardar tema</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= MODAL NUEVA/EDITAR AMBIENTACIÓN ======================= -->
+<div class="adm-modal" id="ambientacionModal" hidden role="dialog" aria-modal="true">
+  <div class="adm-modal__backdrop" id="ambientacionBackdrop"></div>
+  <div class="adm-modal__box">
+
+    <div class="adm-modal__header">
+      <h2 id="ambientacionModalTitle">Nueva ambientación</h2>
+      <button class="adm-modal__close" id="ambientacionModalClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form class="adm-pkg-form" id="ambientacionForm" novalidate>
+      <input type="hidden" id="ambientacionFirestoreId">
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="ambientacionType">Tipo *</label>
+          <select id="ambientacionType" required>
+            <option value="" disabled selected>Seleccioná</option>
+            <option value="navidad">🎄 Navidad</option>
+            <option value="verano">☀️ Verano</option>
+            <option value="otono">🍂 Otoño</option>
+            <option value="invierno">❄️ Invierno</option>
+            <option value="primavera">🌸 Primavera</option>
+          </select>
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="ambientacionEstado">Estado</label>
+          <select id="ambientacionEstado">
+            <option value="borrador">Borrador</option>
+            <option value="publicado">Publicado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__row">
+        <div class="adm-pkg-form__field">
+          <label for="ambientacionStartDate">Vigencia desde *</label>
+          <input type="date" id="ambientacionStartDate" required>
+        </div>
+        <div class="adm-pkg-form__field">
+          <label for="ambientacionEndDate">Vigencia hasta *</label>
+          <input type="date" id="ambientacionEndDate" required>
+        </div>
+      </div>
+
+      <div class="adm-pkg-form__actions">
+        <button type="button" class="adm-btn adm-btn--ghost" id="cancelAmbientacion">Cancelar</button>
+        <button type="submit" class="adm-btn adm-btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          <span id="ambientacionSubmitLabel">Guardar ambientación</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

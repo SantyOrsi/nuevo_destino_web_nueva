@@ -1,0 +1,180 @@
+/* =========================================================
+   DESTINATION GAME — promo en el home + modal del juego
+   ========================================================= */
+
+/* ---------- Promo (sección en el home) ---------- */
+.destination-game-promo {
+  background: #1A1A1A;
+  padding: 48px 0;
+}
+
+.destination-game-promo__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.destination-game-promo__title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 32px);
+  color: #fff;
+  margin: 6px 0 6px;
+}
+
+.destination-game-promo__title .accent {
+  color: #F5C400;
+}
+
+.destination-game-promo__desc {
+  font-family: "Barlow", sans-serif;
+  color: #D6D6D0;
+  margin: 0;
+  max-width: 480px;
+}
+
+/* ---------- Modal ---------- */
+.destination-game-modal[hidden] {
+  display: none;
+}
+
+.destination-game-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.destination-game-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 14, 14, 0.72);
+}
+
+.destination-game-modal__box {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.4);
+}
+
+.destination-game-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #1A1A1A;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.destination-game-modal__close:hover {
+  background: #F1EFE7;
+}
+
+.destination-game-modal__progress {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #A8A499;
+  margin: 0 0 10px;
+}
+
+.destination-game-modal__question {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #1A1A1A;
+  margin: 0 0 20px;
+}
+
+.destination-game-modal__answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.destination-game-modal__answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #E4E1D8;
+  border-radius: 12px;
+  background: #fff;
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A1A;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.destination-game-modal__answer:hover {
+  border-color: #F5C400;
+  background: #FFF7D6;
+}
+
+.destination-game-modal__answer span {
+  color: #A8A499;
+  margin-left: 10px;
+}
+
+.destination-game-modal__result-title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: #1A1A1A;
+  margin: 0 0 10px;
+}
+
+.destination-game-modal__result-text {
+  font-family: "Barlow", sans-serif;
+  color: #555;
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+
+.destination-game-modal__result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.destination-game-modal__restart {
+  background: transparent;
+  border: none;
+  color: #6B6B63;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px;
+}
+
+@media (max-width: 640px) {
+  .destination-game-promo__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .destination-game-modal__box {
+    padding: 24px;
+  }
+}
